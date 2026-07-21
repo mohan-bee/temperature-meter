@@ -2,9 +2,9 @@ import type { ChipProps } from "@tscircuit/props"
 
 const pinLabels = {
   pin1: ["GND"],
-  pin2: ["VOUT1"],
+  pin2: ["VOUT1", "VOUT"],
   pin3: ["VIN"],
-  pin4: ["VOUT2"]
+  pin4: ["VOUT2", "VOUT"]
 } as const
 
 export const AMS1117_3_3 = (props: ChipProps<typeof pinLabels>) => {
