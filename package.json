@@ -1,0 +1,32 @@
+{
+  "name": "@tsci/mohan-bee.simple",
+  "version": "1.0.2",
+  "description": "A tscircuit component package",
+  "main": "index.tsx",
+  "keywords": [
+    "tscircuit",
+    "circuit",
+    "pcb",
+    "electronics"
+  ],
+  "scripts": {
+    "dev": "tsci dev",
+    "build": "tsci build --site && cp vendor/runframe-standalone.min.js dist/standalone.min.js",
+    "snapshot": "tsci snapshot",
+    "snapshot:update": "tsci snapshot --update",
+    "start": "tsci dev",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "tscircuit": "^0.0.2116",
+    "typescript": "^5.0.0"
+  },
+  "overrides": {
+    "@tscircuit/runframe": "github:tscircuit/runframe#62dd5f75d43148df0e79de51bce68a9b0ccc9f92"
+  },
+  "resolutions": {
+    "@tscircuit/runframe": "github:tscircuit/runframe#62dd5f75d43148df0e79de51bce68a9b0ccc9f92"
+  },
+  "author": "mohan-bee"
+}

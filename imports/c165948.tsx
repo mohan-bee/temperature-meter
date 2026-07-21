@@ -6,17 +6,17 @@ const pinLabels = {
   pin3: ["EH4"],
   pin4: ["EH3"],
   pin5: ["B8"],
-  pin6: ["A5"],
+  pin6: ["A5", "CC1"],
   pin7: ["B7"],
   pin8: ["A6"],
   pin9: ["A7"],
   pin10: ["B6"],
   pin11: ["A8"],
-  pin12: ["B5"],
-  pin13: ["A1B12"],
-  pin14: ["B1A12"],
-  pin15: ["B4A9"],
-  pin16: ["A4B9"]
+  pin12: ["B5", "CC2"],
+  pin13: ["A1B12", "GND"],
+  pin14: ["B1A12", "GND"],
+  pin15: ["B4A9", "VBUS"],
+  pin16: ["A4B9", "VBUS"]
 } as const
 
 export const TYPE_C_31_M_12 = (props: ChipProps<typeof pinLabels>) => {
