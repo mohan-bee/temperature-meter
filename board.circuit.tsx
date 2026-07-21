@@ -1,7 +1,8 @@
 import { AMS1117_3_3 as VoltageRegulator } from "./imports/c6186"
 import { TYPE_C_31_M_12 as UsbC } from "./imports/c165948"
 import { LM335DT as TemperatureSensor } from "./imports/LM335DT"
-import { ATTINY85_20SU as ATtiny85 } from "./imports/ATTINY85_20SU"
+import { ATTINY85_20SF as ATtiny85 } from "./imports/ATTINY85_20SF"
+import { TS_1187A_B_A_B as PushButton } from "./imports/TS_1187A_B_A_B"
 
 export default () => (
   <board width="35mm" height="50mm" schAutoLayoutEnabled>
@@ -16,7 +17,7 @@ export default () => (
     <TemperatureSensor name="U1" schSectionName="temperature" />
     <ATtiny85 name="U2" schSectionName="mcu" />
     <silkscreenrect width={30} height={30} pcbY={9} />
-    <pushbutton name="SW1" pcbX={10} pcbY={-16} footprint="pushbutton" schSectionName="controls" />
+    <PushButton name="SW1" pcbX={10} pcbY={-16} schSectionName="controls" />
     <led name="LED1" footprint="0603" color="red" schSectionName="status" />
     <resistor name="R1" footprint="0603" resistance="4.7kΩ" schSectionName="controls" />
     <resistor name="R2" footprint="0603" resistance="220Ω" schSectionName="status" />
@@ -63,7 +64,9 @@ export default () => (
     <trace name="r2_led" from=".R2 > .pin2" to=".LED1 > .anode" />
     <trace name="led_gnd" from=".LED1 > .cathode" to=".V1 > .GND" />
     <trace name="pb4_sw" from=".U2 > .PB4" to=".SW1 > .pin1" />
+    <trace name="pb4_sw_c" from=".U2 > .PB4" to=".SW1 > .pin3" />
     <trace name="sw_gnd" from=".SW1 > .pin2" to=".V1 > .GND" />
+    <trace name="sw_d_gnd" from=".SW1 > .pin4" to=".V1 > .GND" />
     <trace name="vcc_r1" from=".U2 > .VCC" to=".R1 > .pin1" />
     <trace name="r1_pb4" from=".R1 > .pin2" to=".U2 > .PB4" />
     <trace name="vbus_r5" from=".USBC > .VBUS" to=".R5 > .pin1" />
